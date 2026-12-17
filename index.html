@@ -868,10 +868,18 @@
       }
 
       function handleExternalLink(e, key) {
-        if (!linkStore[key]) {
+        const el = e.currentTarget;
+        const url = linkStore[key] || el.href;
+
+        if (!url || url === "#" || url.endsWith("#")) {
           e.preventDefault();
           showToast("FUCK YOU! LINK BELUM DISET");
+          return;
         }
+
+        el.href = url;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
       }
 
       function downloadStandaloneHtml() {
