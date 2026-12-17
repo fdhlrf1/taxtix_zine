@@ -449,7 +449,7 @@
             <div class="-rotate-[0.5deg]">
               <a
                 id="bandcampLink"
-                href="#demo-bandcamp"
+                href="#"
                 onclick="handleExternalLink(event, 'bandcamp')"
                 class="zine-btn-dark block w-full p-3"
               >
@@ -869,14 +869,16 @@
 
       function handleExternalLink(e, key) {
         const el = e.currentTarget;
-        const url = linkStore[key] || el.href;
+        const url = linkStore[key] || el.getAttribute("href");
 
-        if (!url || url === "#" || url.endsWith("#")) {
+        // Jika href masih # atau URL kosong
+        if (!url || url === "#") {
           e.preventDefault();
           showToast("FUCK YOU! LINK BELUM DISET");
           return;
         }
 
+        // Jika URL sudah tersedia, izinkan membuka link
         el.href = url;
         el.target = "_blank";
         el.rel = "noopener noreferrer";
